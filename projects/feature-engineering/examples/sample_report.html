@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高频因子体检示例报告</title><style>
+:root{--bg:#12151a;--fg:#e6e9ef;--mut:#9aa4b2;--line:#262c36;--acc:#4f9cf9;--up:#e5484d;--dn:#30a46c}
+@media (prefers-color-scheme: light){:root{--bg:#ffffff;--fg:#1a1d21;--mut:#5f6b7a;--line:#e3e7ed;--acc:#1f6feb;--up:#d13438;--dn:#12805c}}
+*{box-sizing:border-box}body{margin:0;padding:32px 20px 64px;background:var(--bg);color:var(--fg);
+font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:960px;margin:0 auto}h1{font-size:26px;border-bottom:2px solid var(--acc);padding-bottom:10px}
+h2{font-size:20px;margin-top:34px;padding-left:10px;border-left:4px solid var(--acc)}
+h3{font-size:16px;margin-top:24px;color:var(--fg)}
+table.rpt{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+table.rpt th,table.rpt td{border:1px solid var(--line);padding:7px 10px;text-align:right}
+table.rpt th:first-child,table.rpt td:first-child{text-align:left}
+table.rpt th{background:rgba(127,127,127,.10);font-weight:600}
+table.rpt tbody tr:hover{background:rgba(79,156,249,.07)}
+blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--mut);color:var(--mut);background:rgba(127,127,127,.07)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+</style></head><body><main><h1>高频因子体检报告</h1>
+<ul>
+<li><b>因子面板</b>：panel_sample.csv</li>
+</ul>
+<ul>
+<li><b>有效截面</b>：60 期；平均每期 120.0 只</li>
+</ul>
+<ul>
+<li><b>年化频率</b>：52（周频=52，月频=12，日频=252）</li>
+</ul>
+<ul>
+<li><b>持仓分组</b>：10 分位</li>
+</ul>
+<h2>一、核心指标</h2>
+<table class="rpt"><thead><tr><th>指标</th><th>数值</th><th>含义</th></tr></thead><tbody>
+<tr><td>RANK_IC 均值</td><td>-5.79%</td><td>秩相关均值，衡量因子排序能力</td></tr>
+<tr><td>IC 均值</td><td>-6.30%</td><td>Pearson 相关均值</td></tr>
+<tr><td>IC&gt;0 方向胜率</td><td>75.0%</td><td>IC 与因子方向同号的占比</td></tr>
+<tr><td>ICIR（年化）</td><td>5.21</td><td>sqrt(N)*</td><td>RANK_IC</td><td>/std(IC)</td></tr>
+<tr><td>多头年化</td><td>25.30%</td><td>因子方向极值端组合年化</td></tr>
+<tr><td>空头年化</td><td>-15.84%</td><td>另一端组合年化</td></tr>
+<tr><td>多空年化</td><td>41.14%</td><td>多头-空头年化超额（核心选股力指标）</td></tr>
+<tr><td>正 Alpha</td><td>22.50%</td><td>多头相对等权基准年化超额</td></tr>
+<tr><td>负 Alpha</td><td>-18.64%</td><td>空头相对等权基准年化超额</td></tr>
+<tr><td>多空 t 值</td><td>5.57</td><td>多空收益的显著性</td></tr>
+</tbody></table>
+<blockquote>因子方向：负（低因子→高收益）（RANK_IC=-5.79%）</blockquote>
+<h2>二、十分位收益形态（诊断单调 vs 两端）</h2>
+<table class="rpt"><thead><tr><th>十分位</th><th>年化收益</th><th>角色</th></tr></thead><tbody>
+<tr><td>第 1 档</td><td>25.30%</td><td>← 空头端</td></tr>
+<tr><td>第 2 档</td><td>14.19%</td><td></td></tr>
+<tr><td>第 3 档</td><td>-0.22%</td><td></td></tr>
+<tr><td>第 4 档</td><td>11.13%</td><td></td></tr>
+<tr><td>第 5 档</td><td>4.44%</td><td></td></tr>
+<tr><td>第 6 档</td><td>-4.36%</td><td></td></tr>
+<tr><td>第 7 档</td><td>-9.57%</td><td></td></tr>
+<tr><td>第 8 档</td><td>-0.92%</td><td></td></tr>
+<tr><td>第 9 档</td><td>3.90%</td><td></td></tr>
+<tr><td>第 10 档</td><td>-15.84%</td><td>← 多头端</td></tr>
+</tbody></table>
+<ul>
+<li>单调相关（档序 vs 收益）= <b>0.79</b>；两端-中间收益差 = <b>4.70%</b></li>
+</ul>
+<p>![十分位收益分布](/Users/fenglvming/pay-skills/hf-quant-factor-research/examples/sample_decile.svg)</p>
+<h2>三、有效性判定</h2>
+<blockquote>## 判定：有效因子（单调型）</blockquote>
+<blockquote></blockquote>
+<blockquote>- RANK_IC=-0.0579、多空年化 41.14%，十分位收益随因子单调变化（单调相关 0.79），线性排序即有效。</blockquote>
+<blockquote>- 多空组合 t 统计量 = 5.57（显著），说明多空收益并非偶然波动。</blockquote>
+<blockquote>本报告由统计模型自动生成，仅为<b>量化因子研究的统计结果</b>，不构成任何投资建议。</blockquote>
+<blockquote>高频因子存在因子拥挤、过拟合与样本外失效风险；历史表现不代表未来。</blockquote>
+<blockquote>所有因子构造依赖用户提供的行情数据，本工具不自动联网抓取分钟级行情。</blockquote>
+<footer>本文件由 hf-quant-factor-research v1.0.0 自动生成 · 仅供研究参考，不构成投资建议</footer>
+</main></body></html>
